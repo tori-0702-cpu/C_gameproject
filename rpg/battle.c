@@ -23,8 +23,8 @@ typedef struct {
     Character enemy;         /* 敵 */
     int       heals_left;    /* 「2:回復」をあと何回使えるか */
     int       damage_dealt;  /* 勇者が与えたダメージの合計 */
-    int       defending;     /* 1 なら勇者はこのターン防御中 */
-    int       escaped;       /* 1 なら逃げるのに成功した */
+    bool      defending;     /* true なら勇者はこのターン防御中 */
+    bool      escaped;       /* true なら逃げるのに成功した */
 } BattleState;
 
 /* ---------------------------------------------------------------
@@ -53,10 +53,10 @@ static int calc_damage(int attack, int defense)
 /*
  * is_critical: クリティカル(会心の一撃)が出たかを決める
  * 受け取るもの: なし
- * 返すもの:     CRITICAL_RATE % の確率で 1、それ以外は 0
+ * 返すもの:     CRITICAL_RATE % の確率で true、それ以外は false
  * 変えるもの:   なし
  */
-static int is_critical(void)
+static bool is_critical(void)
 {
     return rand() % 100 < CRITICAL_RATE;
 }
@@ -94,18 +94,18 @@ static Character heal(Character target, int amount)
 /*
  * can_use_any_skill: 今のSPで使えるスキルが1つでもあるか調べる
  * 受け取るもの: hero 勇者
- * 返すもの:     使えるスキルがあれば 1、なければ 0
+ * 返すもの:     使えるスキルがあれば true、なければ false
  * 変えるもの:   なし
  */
-static int can_use_any_skill(Character hero)
+static bool can_use_any_skill(Character hero)
 {
     int i;
     for (i = 0; i < SKILLS_PER_JOB; i++) {
         if (hero.sp >= job_get_skill(hero.job, i).sp_cost) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 /* ---------------------------------------------------------------
@@ -122,7 +122,7 @@ static int choose_command(BattleState state)
 {
     int command;
 
-    while (1) {
+    while (true) {
         view_show_command_menu(state.heals_left);
         command = view_ask_number(CMD_ATTACK, CMD_SKILL);
 
@@ -151,7 +151,7 @@ static int choose_skill(Character hero)
     for (i = 0; i < SKILLS_PER_JOB; i++) {
         view_show_skill_option(i + 1, job_get_skill(hero.job, i), hero.sp);
     }
-    while (1) {
+    while (true) {
         index = view_ask_number(1, SKILLS_PER_JOB) - 1;  /* 画面は1から、配列は0から */
         skill = job_get_skill(hero.job, index);
         if (hero.sp >= skill.sp_cost) {
@@ -173,7 +173,7 @@ static int choose_skill(Character hero)
  */
 static BattleState hero_hits(BattleState state, int bonus)
 {
-    int critical = is_critical();
+    bool critical = is_critical();
     int damage = calc_damage(state.hero.attack + bonus, state.enemy.defense);
 
     if (critical) {
@@ -239,7 +239,7 @@ static BattleState hero_turn(BattleState state)
 {
     int command = choose_command(state);
 
-    state.defending = 0;   /* 防御はそのターンだけ有効なので、毎ターン元に戻す */
+    state.defending = false;   /* 防御はそのターンだけ有効なので、毎ターン元に戻す */
 
     switch (command) {
     case CMD_ATTACK:
@@ -250,7 +250,7 @@ static BattleState hero_turn(BattleState state)
         state.heals_left = state.heals_left - 1;
         break;
     case CMD_DEFEND:
-        state.defending = 1;
+        state.defending = true;
         view_show_defend(state.hero);
         break;
     case CMD_SKILL:
@@ -274,7 +274,7 @@ static BattleState enemy_turn(BattleState state)
         damage = damage / 2;   /* 整数どうしの割り算なので、小数は切り捨て */
     }
     state.hero = take_damage(state.hero, damage);
-    view_show_attack(state.enemy, state.hero, damage, 0);
+    view_show_attack(state.enemy, state.hero, damage, false);
     return state;
 }
 
@@ -299,13 +299,13 @@ BattleResult battle_run(Character hero, Character enemy, int stage)
     state.enemy        = enemy;
     state.heals_left   = HEALS_PER_BATTLE;
     state.damage_dealt = 0;
-    state.defending    = 0;
-    state.escaped      = 0;
+    state.defending    = false;
+    state.escaped      = false;
 
     view_show_battle_start(stage, enemy);
 
     /* 決着がつくと break でループを抜ける(勇者 → 敵 の順に交互に行動) */
-    while (1) {
+    while (true) {
         view_show_status(turn, state.hero, state.enemy);
 
         state = hero_turn(state);

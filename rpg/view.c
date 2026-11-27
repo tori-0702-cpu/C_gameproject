@@ -42,7 +42,7 @@ int view_ask_number(int min, int max)
     int number;
     int read_count;
 
-    while (1) {
+    while (true) {
         printf("> ");
         /*
          * scanf の & について: scanf は「number という箱の場所」を受け取って、
@@ -116,8 +116,8 @@ void view_show_skill_option(int number, Skill skill, int hero_sp)
     printf("\n");
 }
 
-/* critical が 1 なら「会心の一撃」と表示する */
-void view_show_attack(Character attacker, Character target, int damage, int critical)
+/* critical が true なら「会心の一撃」と表示する */
+void view_show_attack(Character attacker, Character target, int damage, bool critical)
 {
     printf("%sの攻撃!", attacker.name);
     if (critical) {
@@ -144,8 +144,8 @@ void view_show_skill_use(Character who, Skill skill)
     printf("%s は %s を使った!\n", who.name, skill.name);
 }
 
-/* success が 1 なら逃げられた */
-void view_show_escape(int success)
+/* success が true なら逃げられた */
+void view_show_escape(bool success)
 {
     if (success) {
         printf("うまく逃げ出した!\n");
