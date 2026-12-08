@@ -17,6 +17,13 @@
 #ifndef RPG_H
 #define RPG_H
 
+/*
+ * bool 型(true / false)を使うための宣言。C99 から使えます。
+ * 「はい・いいえ」の2つしかない値は int ではなく bool にすると、
+ * 1 や 0 が「数」なのか「はい・いいえ」なのか迷わずに読めます。
+ */
+#include <stdbool.h>
+
 /* ================================================================
  * 定数(#define)
  *   数値に名前を付けておくと、意味が分かり、変えるときも1か所で済みます。
@@ -162,11 +169,11 @@ void view_show_battle_start(int stage, Character enemy);      /* 「第1戦: ス
 void view_show_status(int turn, Character hero, Character enemy);
 void view_show_command_menu(int heals_left);                  /* 1:攻撃 2:回復 3:防御 4:スキル */
 void view_show_skill_option(int number, Skill skill, int hero_sp);
-void view_show_attack(Character attacker, Character target, int damage, int critical);
+void view_show_attack(Character attacker, Character target, int damage, bool critical);
 void view_show_heal(Character who, int amount);
 void view_show_defend(Character who);
 void view_show_skill_use(Character who, Skill skill);         /* 「戦士は強打を使った!」 */
-void view_show_escape(int success);
+void view_show_escape(bool success);
 void view_show_no_heals_left(void);                           /* 回復の回数を使い切ったとき */
 void view_show_not_enough_sp(void);                           /* SPが足りないとき */
 void view_show_battle_end(BattleResult result, Character enemy);
