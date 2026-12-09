@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 990" width="1660" height="990" font-family="Noto Sans CJK JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>phase_run() のフローチャート</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/></marker></defs>
+<rect width="1660" height="990" fill="#ffffff"/>
+<rect x="700.0" y="8" width="200" height="34" rx="17.0" fill="#e3f4e6" stroke="#2f7d3b" stroke-width="1.5"/>
+<text x="800" y="29.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">phase_run() 開始</text>
+<path d="M 800,42 L 800,62" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="610.0" y="62" width="380" height="50" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="800" y="83.2" text-anchor="middle" font-size="12" fill="#1a202c">phase = PHASE_TITLE;  stage = 0;</text>
+<text x="800" y="99.2" text-anchor="middle" font-size="12" fill="#1a202c">hero / enemy / result は宣言だけ(まだ値なし)</text>
+<path d="M 800,112 L 800,132" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<polygon points="800,132.0 960.0,170 800,208.0 640.0,170" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="800" y="166.3" text-anchor="middle" font-size="11" fill="#1a202c">while (phase != PHASE_QUIT)</text>
+<text x="800" y="181.3" text-anchor="middle" font-size="11" fill="#1a202c">場面が「やめる」でない間くり返す</text>
+<path d="M 960,170 L 1010,170" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="985" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#744210">いいえ</text>
+<rect x="1010.0" y="152" width="180" height="36" rx="18.0" fill="#e3f4e6" stroke="#2f7d3b" stroke-width="1.5"/>
+<text x="1100" y="174.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">関数を終了(main へ戻る)</text>
+<path d="M 800,208 L 800,262" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="820" y="236" text-anchor="start" font-size="11" font-weight="700" fill="#744210">はい</text>
+<rect x="680.0" y="262" width="240" height="38" rx="6" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="800" y="285.2" text-anchor="middle" font-size="12" fill="#1a202c">switch (phase)  場面ごとに分かれる</text>
+<path d="M 800,300 L 800,335" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<path d="M 150,335 L 1340,335" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<path d="M 150,335 L 150,350" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="65" y="350" width="170" height="26" rx="13" fill="#fdf2d0" stroke="#b7791f" stroke-width="1.2"/>
+<text x="150" y="367.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">case PHASE_TITLE</text>
+<path d="M 370,335 L 370,350" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="285" y="350" width="170" height="26" rx="13" fill="#fdf2d0" stroke="#b7791f" stroke-width="1.2"/>
+<text x="370" y="367.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">case PHASE_JOB_SELECT</text>
+<path d="M 590,335 L 590,350" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="505" y="350" width="170" height="26" rx="13" fill="#fdf2d0" stroke="#b7791f" stroke-width="1.2"/>
+<text x="590" y="367.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">case PHASE_BATTLE</text>
+<path d="M 830,335 L 830,350" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="745" y="350" width="170" height="26" rx="13" fill="#fdf2d0" stroke="#b7791f" stroke-width="1.2"/>
+<text x="830" y="367.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">case PHASE_RESULT</text>
+<path d="M 1090,335 L 1090,350" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1005" y="350" width="170" height="26" rx="13" fill="#fdf2d0" stroke="#b7791f" stroke-width="1.2"/>
+<text x="1090" y="367.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">case PHASE_QUIT</text>
+<path d="M 1340,335 L 1340,350" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1255" y="350" width="170" height="26" rx="13" fill="#fdf2d0" stroke="#b7791f" stroke-width="1.2"/>
+<text x="1340" y="367.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1a202c">case PHASE_ENDING</text>
+<path d="M 150,376 L 150,400" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="50.0" y="400" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="150" y="426.2" text-anchor="middle" font-size="12" fill="#1a202c">view_show_title()</text>
+<text x="150" y="442.2" text-anchor="middle" font-size="12" fill="#1a202c">タイトルを表示</text>
+<path d="M 150,460 L 150,492" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="50.0" y="492" width="200" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="150" y="526.2" text-anchor="middle" font-size="12" fill="#1a202c">phase = PHASE_JOB_SELECT</text>
+<path d="M 370,376 L 370,400" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="270.0" y="400" width="200" height="60" rx="6" fill="#e0f5f0" stroke="#2c7a7b" stroke-width="1.5"/>
+<text x="370" y="426.2" text-anchor="middle" font-size="12" fill="#1a202c">hero = select_job()</text>
+<text x="370" y="442.2" text-anchor="middle" font-size="12" fill="#1a202c">職業を選んで勇者を作る</text>
+<path d="M 370,460 L 370,492" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="270.0" y="492" width="200" height="60" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"/>
+<text x="370" y="518.2" text-anchor="middle" font-size="12" fill="#1a202c">stage = 0</text>
+<text x="370" y="534.2" text-anchor="middle" font-size="12" fill="#1a202c">何戦目かを最初に戻す</text>
+<path d="M 370,552 L 370,584" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="270.0" y="584" width="200" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="370" y="618.2" text-anchor="middle" font-size="12" fill="#1a202c">phase = PHASE_BATTLE</text>
+<path d="M 590,376 L 590,400" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="490.0" y="400" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="590" y="418.2" text-anchor="middle" font-size="12" fill="#1a202c">enemy = job_create_enemy(</text>
+<text x="590" y="434.2" text-anchor="middle" font-size="12" fill="#1a202c">stage)</text>
+<text x="590" y="450.2" text-anchor="middle" font-size="12" fill="#1a202c">今回の敵を作る</text>
+<path d="M 590,460 L 590,492" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="490.0" y="492" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="590" y="510.2" text-anchor="middle" font-size="12" fill="#1a202c">result = battle_run(</text>
+<text x="590" y="526.2" text-anchor="middle" font-size="12" fill="#1a202c">hero, enemy, stage)</text>
+<text x="590" y="542.2" text-anchor="middle" font-size="12" fill="#1a202c">1戦して結果を受け取る</text>
+<path d="M 590,552 L 590,584" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="490.0" y="584" width="200" height="60" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"/>
+<text x="590" y="610.2" text-anchor="middle" font-size="12" fill="#1a202c">hero = result.hero</text>
+<text x="590" y="626.2" text-anchor="middle" font-size="12" fill="#1a202c">減ったHP・SPを次へ引き継ぐ</text>
+<path d="M 590,644 L 590,676" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="490.0" y="676" width="200" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="590" y="710.2" text-anchor="middle" font-size="12" fill="#1a202c">phase = PHASE_RESULT</text>
+<rect x="730.0" y="400" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="830" y="418.2" text-anchor="middle" font-size="12" fill="#1a202c">view_show_battle_end(</text>
+<text x="830" y="434.2" text-anchor="middle" font-size="12" fill="#1a202c">result, enemy)</text>
+<text x="830" y="450.2" text-anchor="middle" font-size="12" fill="#1a202c">戦闘の結果を表示</text>
+<path d="M 830,376 L 830,400" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 830,460 L 830,492" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<polygon points="830,492.0 950.0,537 830,582.0 710.0,537" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="830" y="533.4" text-anchor="middle" font-size="11" fill="#1a202c">勝った(OUTCOME_WIN) かつ</text>
+<text x="830" y="548.4" text-anchor="middle" font-size="11" fill="#1a202c">stage + 1 &lt; STAGE_COUNT ?</text>
+<text x="840" y="595" text-anchor="start" font-size="11" font-weight="700" fill="#744210">はい</text>
+<path d="M 830,582 L 830,614" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="730.0" y="614" width="200" height="60" rx="6" fill="#e0f5f0" stroke="#2c7a7b" stroke-width="1.5"/>
+<text x="830" y="632.2" text-anchor="middle" font-size="12" fill="#1a202c">stage = stage + 1;</text>
+<text x="830" y="648.2" text-anchor="middle" font-size="12" fill="#1a202c">hero = rest_between(hero);</text>
+<text x="830" y="664.2" text-anchor="middle" font-size="12" fill="#1a202c">HP半分回復・SP全回復</text>
+<path d="M 830,674 L 830,706" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="730.0" y="706" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="830" y="732.2" text-anchor="middle" font-size="12" fill="#1a202c">view_show_rest(hero)</text>
+<text x="830" y="748.2" text-anchor="middle" font-size="12" fill="#1a202c">回復したことを表示</text>
+<path d="M 830,766 L 830,798" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="730.0" y="798" width="200" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="830" y="824.2" text-anchor="middle" font-size="12" fill="#1a202c">phase = PHASE_BATTLE</text>
+<text x="830" y="840.2" text-anchor="middle" font-size="12" fill="#1a202c">次の敵と戦う</text>
+<path d="M 950,537 L 1020,537 L 1020,592" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="990" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#744210">いいえ</text>
+<rect x="940.0" y="592" width="160" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1020" y="618.4" text-anchor="middle" font-size="11" fill="#1a202c">phase = PHASE_ENDING</text>
+<text x="1020" y="633.4" text-anchor="middle" font-size="11" fill="#1a202c">(全勝・負け・逃げた)</text>
+<rect x="995.0" y="400" width="190" height="60" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1090" y="418.9" text-anchor="middle" font-size="11" fill="#1a202c">何もしない</text>
+<text x="1090" y="433.9" text-anchor="middle" font-size="11" fill="#1a202c">(whileの条件で抜けるので</text>
+<text x="1090" y="448.9" text-anchor="middle" font-size="11" fill="#1a202c">ここには来ない)</text>
+<path d="M 1090,376 L 1090,400" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 1340,376 L 1340,400" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1240.0" y="400" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="1340" y="418.2" text-anchor="middle" font-size="12" fill="#1a202c">view_show_ending(</text>
+<text x="1340" y="434.2" text-anchor="middle" font-size="12" fill="#1a202c">result.outcome)</text>
+<text x="1340" y="450.2" text-anchor="middle" font-size="12" fill="#1a202c">エンディングを表示</text>
+<path d="M 1340,460 L 1340,492" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1240.0" y="492" width="200" height="60" rx="6" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="1340" y="518.2" text-anchor="middle" font-size="12" fill="#1a202c">view_show_retry_menu()</text>
+<text x="1340" y="534.2" text-anchor="middle" font-size="12" fill="#1a202c">もう一度遊ぶか表示</text>
+<path d="M 1340,552 L 1340,584" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<polygon points="1340,584.0 1460.0,629 1340,674.0 1220.0,629" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="1340" y="617.9" text-anchor="middle" font-size="11" fill="#1a202c">view_ask_number(1, 2)</text>
+<text x="1340" y="632.9" text-anchor="middle" font-size="11" fill="#1a202c">== 1 ?</text>
+<text x="1340" y="647.9" text-anchor="middle" font-size="11" fill="#1a202c">(1:もう一度 / 2:やめる)</text>
+<text x="1350" y="687" text-anchor="start" font-size="11" font-weight="700" fill="#744210">はい(1)</text>
+<path d="M 1340,674 L 1340,706" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1240.0" y="706" width="200" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1340" y="732.2" text-anchor="middle" font-size="12" fill="#1a202c">phase = PHASE_TITLE</text>
+<text x="1340" y="748.2" text-anchor="middle" font-size="12" fill="#1a202c">最初からやり直す</text>
+<path d="M 1460,629 L 1540,629 L 1540,684" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1500" y="621" text-anchor="middle" font-size="11" font-weight="700" fill="#744210">いいえ(2)</text>
+<rect x="1465.0" y="684" width="150" height="60" rx="6" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="1540" y="710.4" text-anchor="middle" font-size="11" fill="#1a202c">phase = PHASE_QUIT</text>
+<text x="1540" y="725.4" text-anchor="middle" font-size="11" fill="#1a202c">やめる</text>
+<path d="M 150,552 L 150,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="150" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 370,644 L 370,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="370" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 590,736 L 590,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="590" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 830,858 L 830,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="830" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 1020,652 L 1020,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="1020" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 1340,766 L 1340,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="1340" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 1540,744 L 1540,905" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+<circle cx="1540" cy="905" r="3.5" fill="#4a5568"/>
+<path d="M 1540,905 L 25,905 L 25,170 L 640,170" fill="none" stroke="#4a5568" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="800" y="925" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">どの場面も、phase を書き換えたら while の先頭へ戻る</text>
+<rect x="60" y="935" width="26" height="16" rx="3" fill="#e6f0ff" stroke="#2b6cb0" stroke-width="1.5"/>
+<text x="94" y="947" font-size="12" fill="#1a202c">他のファイルの関数を呼ぶ</text>
+<rect x="290" y="935" width="26" height="16" rx="3" fill="#e0f5f0" stroke="#2c7a7b" stroke-width="1.5"/>
+<text x="324" y="947" font-size="12" fill="#1a202c">phase.c 内の関数(static)</text>
+<rect x="624" y="935" width="26" height="16" rx="3" fill="#efe8ff" stroke="#6b46c1" stroke-width="1.5"/>
+<text x="658" y="947" font-size="12" fill="#1a202c">phase を代入(場面を切り替える)</text>
+<rect x="945" y="935" width="26" height="16" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"/>
+<text x="979" y="947" font-size="12" fill="#1a202c">その他の処理</text>
+<rect x="1097" y="935" width="26" height="16" rx="3" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="1131" y="947" font-size="12" fill="#1a202c">分岐・繰り返し</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1ZGJmYTUzYi1jZTg4LTRlODItYWIxYS03YTlkZDgxMWRlOWIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB4eNLxjAFsKI1EVjHZIZ9UAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZGQ5MDZjNS0xODlhLTQ2MGUtOWQyZS1jNzNmMjBhYzY2YjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo3+4P7b1cbdxNDB9d/Hhb6wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtrt90Buu5PpNYaE8wVNFlzcIJKoG0p68hZclEuGxowqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHmzL0mMjD38rkNVKPpi9EkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGxUeBoW2x1r6HHOuGL2APZ7Zp8COFgcPSYepSOkRpWFZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUDkZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjVkYmZhNTNiLWNlODgtNGU4Mi1hYjFhLTdhOWRkODExZGU5Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY5ZWUwODJjLWIzM2ItNDk2Mi04YWRhLThhZTk2MGY3MDBlZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC2u33QG67k+k1hoTzBU0WXNwgkqgbSnryFlyUS4bGjCqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg2nFtT0T9Rx0j5Y4L2oYGobXkW2+k0q16Yu7vzen6n4SiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggJgzjZ89e64NA8UPKsNMtx1CNqOtB75EbWbBaGQVyWg50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQK/KNKLavaVJ0AqyF6Jp/gunDoA1p7wVxVOM6JgZtQOPnLOk3Cti2XipMMGW4Lx4qRWVbS1zMQBnMOqPp52CA/4=</c2pa:manifest></metadata></svg>
