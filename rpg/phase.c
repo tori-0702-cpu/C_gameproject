@@ -18,8 +18,7 @@
  * 返すもの:     選ばれた職業の勇者
  * 変えるもの:   なし(画面表示と入力は view に頼む)
  */
-static Character select_job(void)
-{
+static Character select_job(void) {
     int i;
     int number;
 
@@ -28,7 +27,7 @@ static Character select_job(void)
         view_show_job_option(i + 1, job_create_hero((JobId)i));
     }
     number = view_ask_number(1, JOB_COUNT);
-    return job_create_hero((JobId)(number - 1));   /* 画面は1から、enum は0から */
+    return job_create_hero((JobId)(number - 1)); /* 画面は1から、enum は0から */
 }
 
 /*
@@ -37,8 +36,7 @@ static Character select_job(void)
  * 返すもの:     HPを max_hp の半分だけ回復し(上限あり)、SPを全回復した勇者
  * 変えるもの:   なし
  */
-static Character rest_between(Character hero)
-{
+static Character rest_between(Character hero) {
     hero.hp = hero.hp + hero.max_hp / 2;
     if (hero.hp > hero.max_hp) {
         hero.hp = hero.max_hp;
@@ -53,13 +51,12 @@ static Character rest_between(Character hero)
  * 返すもの:     なし
  * 変えるもの:   ゲームを進める(画面表示と入力は view に頼む)
  */
-void phase_run(void)
-{
-    Phase        phase = PHASE_TITLE;  /* 今の場面 */
-    Character    hero;                 /* 勇者 */
-    Character    enemy;                /* 今戦っている敵 */
-    BattleResult result;               /* 直前の戦闘の結果 */
-    int          stage = 0;            /* 何戦目か(0 から数える) */
+void phase_run(void) {
+    Phase phase = PHASE_TITLE; /* 今の場面 */
+    Character hero;            /* 勇者 */
+    Character enemy;           /* 今戦っている敵 */
+    BattleResult result;       /* 直前の戦闘の結果 */
+    int stage = 0;             /* 何戦目か(0 から数える) */
 
     while (phase != PHASE_QUIT) {
         switch (phase) {
@@ -69,27 +66,27 @@ void phase_run(void)
             break;
 
         case PHASE_JOB_SELECT:
-            hero  = select_job();
+            hero = select_job();
             stage = 0;
             phase = PHASE_BATTLE;
             break;
 
         case PHASE_BATTLE:
-            enemy  = job_create_enemy(stage);
+            enemy = job_create_enemy(stage);
             result = battle_run(hero, enemy, stage);
-            hero   = result.hero;   /* 減ったHPやSPを次の戦闘へ引き継ぐ */
-            phase  = PHASE_RESULT;
+            hero = result.hero; /* 減ったHPやSPを次の戦闘へ引き継ぐ */
+            phase = PHASE_RESULT;
             break;
 
         case PHASE_RESULT:
             view_show_battle_end(result, enemy);
             if (result.outcome == OUTCOME_WIN && stage + 1 < STAGE_COUNT) {
                 stage = stage + 1;
-                hero  = rest_between(hero);
+                hero = rest_between(hero);
                 view_show_rest(hero);
                 phase = PHASE_BATTLE;
             } else {
-                phase = PHASE_ENDING;   /* 全勝・負け・逃げた のどれか */
+                phase = PHASE_ENDING; /* 全勝・負け・逃げた のどれか */
             }
             break;
 
