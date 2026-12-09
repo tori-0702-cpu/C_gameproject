@@ -1,4 +1,1 @@
-# ビルドで作られるファイル
-rpg/rpg
-rpg/rpg.exe
-*.o
+.vs
