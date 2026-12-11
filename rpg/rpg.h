@@ -86,7 +86,7 @@ typedef enum {
 /* 入力のしかた。input.c が覚えておき、input_ask_number の読み方を切り替える */
 typedef enum {
     INPUT_MODE_KEYBOARD,    /* キーボードで番号を打つ */
-    INPUT_MODE_CONTROLLER   /* コントローラーの十字キーで選び、A ボタンで決める */
+    INPUT_MODE_CONTROLLER   /* コントローラーの十字キーで選び、決定ボタンで決める */
 } InputMode;
 
 /* ================================================================
@@ -179,6 +179,12 @@ void input_set_mode(InputMode mode);
  * 返すもの:     コントローラー(1台目)がつながっていれば true
  * 変えるもの:   なし */
 bool input_controller_connected(void);
+
+/* 受け取るもの: なし
+ * 返すもの:     なし
+ * 変えるもの:   「決定ボタンにしたいボタンを押してください」と案内し、
+ *               最初に押されたボタンを決定ボタンにする(十字キー・LT・RT は除く) */
+void input_setup_confirm_button(void);
 
 /* ================================================================
  * view.c (担当: A)  画面への表示

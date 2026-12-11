@@ -28,33 +28,72 @@ bool input_controller_connected(void)
     return XInputGetState(0, &state) == ERROR_SUCCESS;
 }
 
+/* 決定ボタン。input_setup_confirm_button で決め直すまでは A ボタン */
+static WORD confirm_button = XINPUT_GAMEPAD_A;
+
+/* 前回読んだときに押されていたボタン(1ビットが1つのボタン)。
+ * 「今押された」ボタンを見分けるために、読むたびに覚えておく */
+static WORD prev_buttons = 0;
+
+#define CONFIRM_CANDIDATE_COUNT 10  /* 決定ボタンにできるボタンの数 */
+
+/* 決定ボタンにできるボタン。同時に押されたときは、この並びで先にあるほうを選ぶ。
+ * 十字キーは番号選びに使うので入れない。LT / RT はボタンではなく
+ * 押しこみ具合の数値で届くので、ここでは扱えない */
+static const WORD CONFIRM_CANDIDATES[CONFIRM_CANDIDATE_COUNT] = {
+    XINPUT_GAMEPAD_A, XINPUT_GAMEPAD_B, XINPUT_GAMEPAD_X, XINPUT_GAMEPAD_Y,
+    XINPUT_GAMEPAD_LEFT_SHOULDER, XINPUT_GAMEPAD_RIGHT_SHOULDER,
+    XINPUT_GAMEPAD_START, XINPUT_GAMEPAD_BACK,
+    XINPUT_GAMEPAD_LEFT_THUMB, XINPUT_GAMEPAD_RIGHT_THUMB
+};
+
+/* button: CONFIRM_CANDIDATES のどれか1つ */
+static void print_button_name(WORD button)
+{
+    switch (button) {
+    case XINPUT_GAMEPAD_A:              printf("A");                    break;
+    case XINPUT_GAMEPAD_B:              printf("B");                    break;
+    case XINPUT_GAMEPAD_X:              printf("X");                    break;
+    case XINPUT_GAMEPAD_Y:              printf("Y");                    break;
+    case XINPUT_GAMEPAD_LEFT_SHOULDER:  printf("LB");                   break;
+    case XINPUT_GAMEPAD_RIGHT_SHOULDER: printf("RB");                   break;
+    case XINPUT_GAMEPAD_START:          printf("START");                break;
+    case XINPUT_GAMEPAD_BACK:           printf("BACK");                 break;
+    case XINPUT_GAMEPAD_LEFT_THUMB:     printf("左スティック押しこみ"); break;
+    case XINPUT_GAMEPAD_RIGHT_THUMB:    printf("右スティック押しこみ"); break;
+    default:                            printf("?");                    break;
+    }
+}
+
+/* 今押しっぱなしのボタンを「もう押されたもの」として覚え、
+ * 前の場面で押したボタンを次の場面で拾わないようにする */
+static void forget_held_buttons(void)
+{
+    XINPUT_STATE state;
+    if (XInputGetState(0, &state) == ERROR_SUCCESS) {
+        prev_buttons = state.Gamepad.wButtons;
+    } else {
+        prev_buttons = 0;
+    }
+}
+
 /*
- * ask_number_by_controller: コントローラーで min〜max の番号を選んでもらう
- * 受け取るもの: min 受け付ける最小の番号 / max 受け付ける最大の番号
- * 返すもの:     選ばれた番号(必ず min〜max の範囲)
- * 変えるもの:   コントローラーを読む(十字キーで番号を変え、A ボタンで決める)
+ * wait_new_press: コントローラーのボタンが新しく押されるまで待つ
+ * 受け取るもの: なし
+ * 返すもの:     今回新しく押されたボタン(1ビットが1つのボタン)。
+ *               外れたコントローラーがつながり直したときは 0
+ * 変えるもの:   prev_buttons。外れたら「つなぎ直してください」と表示する
  *
  * コントローラーは scanf のように「入力を待つ」ことができないので、
  * 16ミリ秒ごとにボタンの状態を読み、前回と比べて「今押された」ボタンだけを拾う。
- * こうしないと、押しっぱなしの間ずっと番号が変わり続けてしまう。
+ * こうしないと、押しっぱなしの間ずっと同じボタンを拾い続けてしまう。
  */
-static int ask_number_by_controller(int min, int max)
+static WORD wait_new_press(void)
 {
     XINPUT_STATE state;
-    WORD         now;              /* 今押されているボタン(1ビットが1つのボタン) */
-    WORD         prev = 0;         /* 前回押されていたボタン */
+    WORD         now;              /* 今押されているボタン */
     WORD         pressed;          /* 今回新しく押されたボタン */
-    int          number = min;
     bool         connected = true;
-
-    /* 前の選択で押した A ボタンがまだ押されていても、すぐ決定しないようにする */
-    if (XInputGetState(0, &state) == ERROR_SUCCESS) {
-        prev = state.Gamepad.wButtons;
-    }
-
-    printf("(十字キーで選ぶ / A で決定)\n");
-    printf("> [ %d ]", number);
-    fflush(stdout);   /* 改行しない表示は、すぐ画面に出るように押し出す */
 
     while (true) {
         Sleep(16);
@@ -67,16 +106,79 @@ static int ask_number_by_controller(int min, int max)
         }
         now = state.Gamepad.wButtons;
         if (!connected) {
-            connected = true;
-            prev = now;
+            prev_buttons = now;    /* つなぎ直したときに押していたボタンは拾わない */
+            return 0;
+        }
+        pressed      = now & ~prev_buttons;
+        prev_buttons = now;
+        if (pressed != 0) {
+            return pressed;
+        }
+    }
+}
+
+/*
+ * input_setup_confirm_button: 最初に押されたボタンを決定ボタンにする
+ * 受け取るもの: なし
+ * 返すもの:     なし
+ * 変えるもの:   confirm_button。決まったボタンを画面に表示する
+ */
+void input_setup_confirm_button(void)
+{
+    WORD pressed;
+    int  i;
+
+    forget_held_buttons();
+    printf("決定ボタンの設定\n");
+    printf("決定ボタンにしたいボタンを押してください\n");
+
+    while (true) {
+        pressed = wait_new_press();
+        if (pressed == 0) {
+            printf("決定ボタンにしたいボタンを押してください\n");
+            continue;
+        }
+        for (i = 0; i < CONFIRM_CANDIDATE_COUNT; i++) {
+            if (pressed & CONFIRM_CANDIDATES[i]) {
+                confirm_button = CONFIRM_CANDIDATES[i];
+                printf("決定ボタンを ");
+                print_button_name(confirm_button);
+                printf(" にしました。\n");
+                return;
+            }
+        }
+        /* 十字キーなど、決定ボタンにできないボタンだけが押されたときは待ち続ける */
+    }
+}
+
+/*
+ * ask_number_by_controller: コントローラーで min〜max の番号を選んでもらう
+ * 受け取るもの: min 受け付ける最小の番号 / max 受け付ける最大の番号
+ * 返すもの:     選ばれた番号(必ず min〜max の範囲)
+ * 変えるもの:   コントローラーを読む(十字キーで番号を変え、決定ボタンで決める)
+ */
+static int ask_number_by_controller(int min, int max)
+{
+    WORD pressed;
+    int  number = min;
+
+    /* 前の選択で押した決定ボタンがまだ押されていても、すぐ決定しないようにする */
+    forget_held_buttons();
+
+    printf("(十字キーで選ぶ / ");
+    print_button_name(confirm_button);
+    printf(" で決定)\n");
+    printf("> [ %d ]", number);
+    fflush(stdout);   /* 改行しない表示は、すぐ画面に出るように押し出す */
+
+    while (true) {
+        pressed = wait_new_press();
+        if (pressed == 0) {           /* つながり直したので、今の番号を出し直す */
             printf("> [ %d ]", number);
             fflush(stdout);
             continue;
         }
-        pressed = now & ~prev;
-        prev    = now;
-
-        if (pressed & XINPUT_GAMEPAD_A) {
+        if (pressed & confirm_button) {
             printf("\n");
             return number;
         }

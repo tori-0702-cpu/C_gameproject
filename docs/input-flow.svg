@@ -80,6 +80,8 @@
   <text x="300" y="492" text-anchor="middle" font-size="12">切り替えました」</text>
   <text x="410" y="470" class="small">input_set_mode() で</text>
   <text x="410" y="486" class="small">input.c に覚えさせる</text>
+  <text x="410" y="502" class="small">input_setup_confirm_button() で</text>
+  <text x="410" y="518" class="small">最初に押したボタンを決定ボタンに</text>
 
   <path d="M100,478 L100,536 L168,536" class="line"/>
   <path d="M300,498 L300,520" class="line"/>
@@ -149,7 +151,7 @@
 
   <rect x="920" y="248" width="280" height="50" rx="4" class="new"/>
   <text x="1060" y="268" text-anchor="middle" class="code">number = min</text>
-  <text x="1060" y="288" text-anchor="middle" font-size="12">「十字キーで選ぶ / A で決定」と案内</text>
+  <text x="1060" y="288" text-anchor="middle" font-size="12">「十字キーで選ぶ / (決定ボタン) で決定」と案内</text>
   <path d="M1060,298 L1060,320" class="line"/>
 
   <rect x="920" y="322" width="280" height="40" rx="4" class="new"/>
@@ -180,8 +182,8 @@
   <polygon points="1060,622 1150,654 1060,686 970,654" class="dia"/>
   <text x="1060" y="659" text-anchor="middle" class="code">pressed は?</text>
 
-  <!-- A ボタン -->
-  <text x="962" y="646" text-anchor="end" class="lbl">A</text>
+  <!-- 決定ボタン -->
+  <text x="962" y="646" text-anchor="end" class="lbl">決定ボタン</text>
   <path d="M970,654 L862,654" class="line"/>
   <rect x="700" y="634" width="160" height="40" rx="20" class="term"/>
   <text x="780" y="659" text-anchor="middle" class="code">return number</text>

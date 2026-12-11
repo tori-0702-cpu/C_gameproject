@@ -74,6 +74,7 @@ void phase_run(void)
             } else if (input_controller_connected()) {
                 input_set_mode(INPUT_MODE_CONTROLLER);
                 view_show_input_mode(INPUT_MODE_CONTROLLER);
+                input_setup_confirm_button();
                 phase = PHASE_TITLE;
             } else {
                 view_show_controller_not_found();   /* phase はそのまま: 選び直してもらう */
