@@ -83,7 +83,7 @@ typedef enum {
     PHASE_QUIT         /* ゲームをやめる */
 } Phase;
 
-/* 入力のしかた。view.c が覚えておき、view_ask_number の読み方を切り替える */
+/* 入力のしかた。input.c が覚えておき、input_ask_number の読み方を切り替える */
 typedef enum {
     INPUT_MODE_KEYBOARD,    /* キーボードで番号を打つ */
     INPUT_MODE_CONTROLLER   /* コントローラーの十字キーで選び、A ボタンで決める */
@@ -160,30 +160,36 @@ BattleResult battle_run(Character hero, Character enemy, int stage);
 void phase_run(void);
 
 /* ================================================================
- * view.c (担当: A)  画面への表示と、キーボード・コントローラーからの入力
- *   printf と scanf(とコントローラーを読む Windows の関数)を使ってよいのは view.c だけです。
- *   view_ask_number / view_controller_connected 以外は、どれも「画面に表示する」だけで何も返しません。
+ * input.c (担当: A)  キーボード・コントローラーからの入力
+ *   scanf とコントローラーを読む Windows の関数を使ってよいのは input.c だけです。
+ *   入力を待っている間の案内(「> 」など)も input.c が表示します。
+ * ================================================================ */
+
+/* 受け取るもの: min〜max 受け付ける番号の範囲
+ * 返すもの:     入力された番号(範囲外や文字なら、もう一度聞き直す)
+ * 変えるもの:   キーボードから1行読む。入力が終わっていたらゲームを終了する */
+int  input_ask_number(int min, int max);
+
+/* 受け取るもの: mode これからの入力のしかた
+ * 返すもの:     なし
+ * 変えるもの:   input_ask_number がキーボードとコントローラーのどちらから読むか */
+void input_set_mode(InputMode mode);
+
+/* 受け取るもの: なし
+ * 返すもの:     コントローラー(1台目)がつながっていれば true
+ * 変えるもの:   なし */
+bool input_controller_connected(void);
+
+/* ================================================================
+ * view.c (担当: A)  画面への表示
+ *   ゲーム画面の表示(printf)は view.c にまとめます(入力中の案内だけは input.c)。
+ *   どれも「画面に表示する」だけで何も返しません。
  * ================================================================ */
 
 /* 受け取るもの: なし
  * 返すもの:     なし
  * 変えるもの:   画面の文字コードを UTF-8 にする(日本語が文字化けしないように)。最初に1回だけ呼ぶ */
 void view_init(void);
-
-/* 受け取るもの: min〜max 受け付ける番号の範囲
- * 返すもの:     入力された番号(範囲外や文字なら、もう一度聞き直す)
- * 変えるもの:   キーボードから1行読む。入力が終わっていたらゲームを終了する */
-int  view_ask_number(int min, int max);
-
-/* 受け取るもの: mode これからの入力のしかた
- * 返すもの:     なし
- * 変えるもの:   view_ask_number がキーボードとコントローラーのどちらから読むか */
-void view_set_input_mode(InputMode mode);
-
-/* 受け取るもの: なし
- * 返すもの:     コントローラー(1台目)がつながっていれば true
- * 変えるもの:   なし */
-bool view_controller_connected(void);
 
 void view_show_input_select(void);                            /* 1:キーボード 2:コントローラー */
 void view_show_input_mode(InputMode mode);                    /* 「コントローラー入力に切り替えました」 */

@@ -28,7 +28,7 @@ static Character select_job(void)
     for (i = 0; i < JOB_COUNT; i++) {
         view_show_job_option(i + 1, job_create_hero((JobId)i));
     }
-    number = view_ask_number(1, JOB_COUNT);
+    number = input_ask_number(1, JOB_COUNT);
     return job_create_hero((JobId)(number - 1));   /* 画面は1から、enum は0から */
 }
 
@@ -67,12 +67,12 @@ void phase_run(void)
         case PHASE_INPUT_SELECT:
             /* ここはまだキーボードで答えてもらう */
             view_show_input_select();
-            if (view_ask_number(1, 2) == 1) {
-                view_set_input_mode(INPUT_MODE_KEYBOARD);
+            if (input_ask_number(1, 2) == 1) {
+                input_set_mode(INPUT_MODE_KEYBOARD);
                 view_show_input_mode(INPUT_MODE_KEYBOARD);
                 phase = PHASE_TITLE;
-            } else if (view_controller_connected()) {
-                view_set_input_mode(INPUT_MODE_CONTROLLER);
+            } else if (input_controller_connected()) {
+                input_set_mode(INPUT_MODE_CONTROLLER);
                 view_show_input_mode(INPUT_MODE_CONTROLLER);
                 phase = PHASE_TITLE;
             } else {
@@ -113,7 +113,7 @@ void phase_run(void)
         case PHASE_ENDING:
             view_show_ending(result.outcome);
             view_show_retry_menu();
-            if (view_ask_number(1, 2) == 1) {
+            if (input_ask_number(1, 2) == 1) {
                 phase = PHASE_TITLE;
             } else {
                 phase = PHASE_QUIT;

@@ -7,7 +7,7 @@
  *   3. ゲームの進行を phase.c の phase_run() に任せる
  *
  * ビルドと実行:
- *   gcc -Wall main.c phase.c battle.c job.c view.c -o rpg -lxinput9_1_0
+ *   gcc -Wall main.c phase.c battle.c job.c view.c input.c -o rpg -lxinput9_1_0
  *   ./rpg
  */
 #include <stdlib.h>

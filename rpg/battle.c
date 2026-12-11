@@ -124,7 +124,7 @@ static int choose_command(BattleState state)
 
     while (true) {
         view_show_command_menu(state.heals_left);
-        command = view_ask_number(CMD_ATTACK, CMD_SKILL);
+        command = input_ask_number(CMD_ATTACK, CMD_SKILL);
 
         if (command == CMD_HEAL && state.heals_left <= 0) {
             view_show_no_heals_left();
@@ -152,7 +152,7 @@ static int choose_skill(Character hero)
         view_show_skill_option(i + 1, job_get_skill(hero.job, i), hero.sp);
     }
     while (true) {
-        index = view_ask_number(1, SKILLS_PER_JOB) - 1;  /* 画面は1から、配列は0から */
+        index = input_ask_number(1, SKILLS_PER_JOB) - 1;  /* 画面は1から、配列は0から */
         skill = job_get_skill(hero.job, index);
         if (hero.sp >= skill.sp_cost) {
             return index;
