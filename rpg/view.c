@@ -12,12 +12,19 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
-#include <windows.h>  /* Sleep */
+#include <windows.h>  /* Sleep, SetConsoleOutputCP */
 #include <xinput.h>   /* XInputGetState: コントローラーを読む Windows の関数 */
 #include "rpg.h"
 
 /* 今の入力のしかた。起動時はキーボードで、view_set_input_mode で切り替わる */
 static InputMode input_mode = INPUT_MODE_KEYBOARD;
+
+/* ソースは UTF-8 で書いてあるが、Windows のコンソールは最初 Shift_JIS(932)のことが多い。
+ * そのままだと日本語が文字化けするので、画面の文字コードを UTF-8(65001)に合わせる */
+void view_init(void)
+{
+    SetConsoleOutputCP(CP_UTF8);
+}
 
 void view_set_input_mode(InputMode mode)
 {
