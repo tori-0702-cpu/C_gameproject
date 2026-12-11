@@ -74,6 +74,7 @@ typedef enum {
 
 /* ゲームの場面(フェーズ)。phase.c がこれを切り替えてゲームを進める */
 typedef enum {
+    PHASE_INPUT_SELECT, /* 操作方法(キーボード / コントローラー)を選ぶ。起動時だけ */
     PHASE_TITLE,       /* タイトル */
     PHASE_JOB_SELECT,  /* 職業選び */
     PHASE_BATTLE,      /* 戦闘 */
@@ -81,6 +82,12 @@ typedef enum {
     PHASE_ENDING,      /* エンディング */
     PHASE_QUIT         /* ゲームをやめる */
 } Phase;
+
+/* 入力のしかた。view.c が覚えておき、view_ask_number の読み方を切り替える */
+typedef enum {
+    INPUT_MODE_KEYBOARD,    /* キーボードで番号を打つ */
+    INPUT_MODE_CONTROLLER   /* コントローラーの十字キーで選び、A ボタンで決める */
+} InputMode;
 
 /* ================================================================
  * 構造体
@@ -153,16 +160,34 @@ BattleResult battle_run(Character hero, Character enemy, int stage);
 void phase_run(void);
 
 /* ================================================================
- * view.c (担当: A)  画面への表示とキーボードからの入力
- *   printf と scanf を使ってよいのは view.c だけです。
- *   view_ask_number 以外は、どれも「画面に表示する」だけで何も返しません。
+ * view.c (担当: A)  画面への表示と、キーボード・コントローラーからの入力
+ *   printf と scanf(とコントローラーを読む Windows の関数)を使ってよいのは view.c だけです。
+ *   view_ask_number / view_controller_connected 以外は、どれも「画面に表示する」だけで何も返しません。
  * ================================================================ */
+
+/* 受け取るもの: なし
+ * 返すもの:     なし
+ * 変えるもの:   画面の文字コードを UTF-8 にする(日本語が文字化けしないように)。最初に1回だけ呼ぶ */
+void view_init(void);
 
 /* 受け取るもの: min〜max 受け付ける番号の範囲
  * 返すもの:     入力された番号(範囲外や文字なら、もう一度聞き直す)
  * 変えるもの:   キーボードから1行読む。入力が終わっていたらゲームを終了する */
 int  view_ask_number(int min, int max);
 
+/* 受け取るもの: mode これからの入力のしかた
+ * 返すもの:     なし
+ * 変えるもの:   view_ask_number がキーボードとコントローラーのどちらから読むか */
+void view_set_input_mode(InputMode mode);
+
+/* 受け取るもの: なし
+ * 返すもの:     コントローラー(1台目)がつながっていれば true
+ * 変えるもの:   なし */
+bool view_controller_connected(void);
+
+void view_show_input_select(void);                            /* 1:キーボード 2:コントローラー */
+void view_show_input_mode(InputMode mode);                    /* 「コントローラー入力に切り替えました」 */
+void view_show_controller_not_found(void);                    /* コントローラーがつながっていないとき */
 void view_show_title(void);
 void view_show_job_option(int number, Character preview);     /* 職業選びの1行 */
 void view_show_battle_start(int stage, Character enemy);      /* 「第1戦: スライムがあらわれた」 */

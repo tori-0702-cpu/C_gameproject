@@ -5,6 +5,7 @@
  * ・状態遷移: 「今どの場面か」を変数 phase に入れておき、
  *   while と switch で「今の場面の処理をして、次の場面を phase に入れる」を
  *   くり返す書き方です。仕様書の「フェーズの移り変わり」の図と1対1で対応します。
+ *     操作方法確認(起動時だけ)→
  *     タイトル → 職業選び → 戦闘 → 結果 →(勝って次の敵がいれば)戦闘 …
  *                                        →(全勝・負け・逃げた)エンディング
  * ・どの場面へ進むかを決めるのは、このファイルだけです。
@@ -55,7 +56,7 @@ static Character rest_between(Character hero)
  */
 void phase_run(void)
 {
-    Phase        phase = PHASE_TITLE;  /* 今の場面 */
+    Phase        phase = PHASE_INPUT_SELECT;  /* 今の場面 */
     Character    hero;                 /* 勇者 */
     Character    enemy;                /* 今戦っている敵 */
     BattleResult result;               /* 直前の戦闘の結果 */
@@ -63,6 +64,22 @@ void phase_run(void)
 
     while (phase != PHASE_QUIT) {
         switch (phase) {
+        case PHASE_INPUT_SELECT:
+            /* ここはまだキーボードで答えてもらう */
+            view_show_input_select();
+            if (view_ask_number(1, 2) == 1) {
+                view_set_input_mode(INPUT_MODE_KEYBOARD);
+                view_show_input_mode(INPUT_MODE_KEYBOARD);
+                phase = PHASE_TITLE;
+            } else if (view_controller_connected()) {
+                view_set_input_mode(INPUT_MODE_CONTROLLER);
+                view_show_input_mode(INPUT_MODE_CONTROLLER);
+                phase = PHASE_TITLE;
+            } else {
+                view_show_controller_not_found();   /* phase はそのまま: 選び直してもらう */
+            }
+            break;
+
         case PHASE_TITLE:
             view_show_title();
             phase = PHASE_JOB_SELECT;
