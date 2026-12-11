@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1060" viewBox="0 0 1280 1060" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .box   { fill: #eef3fb; stroke: #4a6fa5; stroke-width: 1.5; }
+      .new   { fill: #fff1e0; stroke: #e07b00; stroke-width: 2; }
+      .term  { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.5; }
+      .dia   { fill: #fffbe6; stroke: #b08900; stroke-width: 1.5; }
+      .line  { fill: none; stroke: #444; stroke-width: 1.5; marker-end: url(#arrow); }
+      .panel { fill: #fafafa; stroke: #ccc; stroke-width: 1; }
+      .code  { font-family: Consolas, monospace; font-size: 12px; }
+      .small { font-size: 11px; fill: #555; }
+      .lbl   { font-size: 12px; fill: #b00020; font-weight: bold; }
+      .h1    { font-size: 20px; font-weight: bold; }
+      .h2    { font-size: 15px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="1060" fill="#ffffff"/>
+  <text x="20" y="30" class="h1">入力方式の切り替え(キーボード / コントローラー)フローチャート</text>
+
+  <!-- 凡例 -->
+  <rect x="860" y="14" width="22" height="14" class="new"/>
+  <text x="888" y="26" class="small">今回追加・変更</text>
+  <rect x="980" y="14" width="22" height="14" class="box"/>
+  <text x="1008" y="26" class="small">今までどおり</text>
+  <rect x="1090" y="14" width="22" height="14" class="dia"/>
+  <text x="1118" y="26" class="small">分かれ道</text>
+
+  <!-- ===================== ① 場面の移り変わり ===================== -->
+  <rect x="10" y="44" width="620" height="1006" rx="8" class="panel"/>
+  <text x="24" y="68" class="h2">① 場面の移り変わり(phase.c)</text>
+
+  <!-- 起動 -->
+  <rect x="170" y="84" width="260" height="40" rx="20" class="term"/>
+  <text x="300" y="109" text-anchor="middle">起動(main: srand → phase_run)</text>
+  <path d="M300,124 L300,156" class="line"/>
+
+  <!-- PHASE_INPUT_SELECT -->
+  <rect x="140" y="158" width="320" height="58" rx="4" class="new"/>
+  <text x="300" y="180" text-anchor="middle" class="code" font-weight="bold">PHASE_INPUT_SELECT【新規】</text>
+  <text x="300" y="203" text-anchor="middle">操作方法確認「1:キーボード 2:コントローラー」</text>
+  <text x="470" y="232" class="small">※ ここはキーボードで答える</text>
+  <path d="M300,216 L300,238" class="line"/>
+
+  <!-- 2 を選んだ? -->
+  <polygon points="300,240 395,272 300,304 205,272" class="dia"/>
+  <text x="300" y="277" text-anchor="middle">2 を選んだ?</text>
+  <text x="196" y="264" text-anchor="end" class="lbl">いいえ(1)</text>
+  <path d="M205,272 L100,272 L100,414" class="line"/>
+  <text x="308" y="318" class="lbl">はい(2)</text>
+  <path d="M300,304 L300,326" class="line"/>
+
+  <!-- 接続している? -->
+  <polygon points="300,328 400,360 300,392 200,360" class="dia"/>
+  <text x="300" y="358" text-anchor="middle">コントローラーが</text>
+  <text x="300" y="374" text-anchor="middle">つながっている?</text>
+  <text x="300" y="406" text-anchor="middle" class="small code">XInputGetState(0, ...) == ERROR_SUCCESS</text>
+  <text x="408" y="352" class="lbl">いいえ</text>
+  <path d="M400,360 L438,360" class="line"/>
+  <rect x="440" y="336" width="175" height="48" rx="4" class="new"/>
+  <text x="527" y="356" text-anchor="middle" font-size="12">「コントローラーが</text>
+  <text x="527" y="374" text-anchor="middle" font-size="12">見つかりません」</text>
+  <path d="M527,336 L527,187 L462,187" class="line"/>
+  <text x="535" y="260" class="small">もう一度選び直す</text>
+  <text x="308" y="424" class="lbl">はい</text>
+  <path d="M300,412 L300,434" class="line"/>
+
+  <!-- モード決定 -->
+  <rect x="20" y="416" width="160" height="62" rx="4" class="new"/>
+  <text x="100" y="436" text-anchor="middle" class="code">INPUT_KEYBOARD</text>
+  <text x="100" y="456" text-anchor="middle" font-size="12">「キーボードで</text>
+  <text x="100" y="472" text-anchor="middle" font-size="12">操作します」</text>
+
+  <rect x="200" y="436" width="200" height="62" rx="4" class="new"/>
+  <text x="300" y="456" text-anchor="middle" class="code">INPUT_CONTROLLER</text>
+  <text x="300" y="476" text-anchor="middle" font-size="12">「コントローラー入力に</text>
+  <text x="300" y="492" text-anchor="middle" font-size="12">切り替えました」</text>
+  <text x="410" y="470" class="small">view_set_input_mode() で</text>
+  <text x="410" y="486" class="small">view.c に覚えさせる</text>
+
+  <path d="M100,478 L100,536 L168,536" class="line"/>
+  <path d="M300,498 L300,520" class="line"/>
+
+  <!-- PHASE_TITLE 以降(今までどおり) -->
+  <rect x="170" y="522" width="260" height="40" rx="4" class="box"/>
+  <text x="300" y="547" text-anchor="middle" class="code">PHASE_TITLE(タイトル)</text>
+  <path d="M300,562 L300,592" class="line"/>
+
+  <rect x="170" y="594" width="260" height="40" rx="4" class="box"/>
+  <text x="300" y="619" text-anchor="middle" class="code">PHASE_JOB_SELECT(職業選び)</text>
+  <path d="M300,634 L300,664" class="line"/>
+
+  <rect x="170" y="666" width="260" height="40" rx="4" class="box"/>
+  <text x="300" y="691" text-anchor="middle" class="code">PHASE_BATTLE(戦闘)</text>
+  <path d="M300,706 L300,736" class="line"/>
+
+  <rect x="170" y="738" width="260" height="40" rx="4" class="box"/>
+  <text x="300" y="763" text-anchor="middle" class="code">PHASE_RESULT(結果)</text>
+  <path d="M430,758 L480,758 L480,686 L432,686" class="line"/>
+  <text x="488" y="718" class="small">勝って</text>
+  <text x="488" y="734" class="small">次の敵がいる</text>
+  <path d="M300,778 L300,808" class="line"/>
+  <text x="308" y="798" class="small">全勝・負け・逃げた</text>
+
+  <rect x="170" y="810" width="260" height="40" rx="4" class="box"/>
+  <text x="300" y="835" text-anchor="middle" class="code">PHASE_ENDING(エンディング)</text>
+  <path d="M300,850 L300,870" class="line"/>
+
+  <polygon points="300,872 385,902 300,932 215,902" class="dia"/>
+  <text x="300" y="907" text-anchor="middle">もう一度遊ぶ?</text>
+  <text x="207" y="894" text-anchor="end" class="lbl">はい</text>
+  <path d="M215,902 L40,902 L40,550 L168,550" class="line"/>
+  <text x="48" y="930" class="small">タイトルへ戻る(操作方法確認には戻らない)</text>
+  <text x="308" y="948" class="lbl">いいえ</text>
+  <path d="M300,932 L300,964" class="line"/>
+
+  <rect x="200" y="966" width="200" height="40" rx="20" class="term"/>
+  <text x="300" y="991" text-anchor="middle" class="code">PHASE_QUIT(終了)</text>
+
+  <text x="24" y="1036" class="small">入力はすべて view_ask_number() を通るので、phase.c / battle.c の呼び出し方は変わらない。</text>
+
+  <!-- ===================== ② view_ask_number の中身 ===================== -->
+  <rect x="650" y="44" width="620" height="1006" rx="8" class="panel"/>
+  <text x="664" y="68" class="h2">② view_ask_number(min, max) の中身(view.c)</text>
+
+  <rect x="840" y="84" width="240" height="40" rx="20" class="term"/>
+  <text x="960" y="109" text-anchor="middle" class="code">view_ask_number(min, max)</text>
+  <path d="M960,124 L960,150" class="line"/>
+
+  <polygon points="960,152 1060,184 960,216 860,184" class="dia"/>
+  <text x="960" y="189" text-anchor="middle" class="code">input_mode は?</text>
+
+  <!-- キーボード側 -->
+  <text x="852" y="176" text-anchor="end" class="lbl">KEYBOARD</text>
+  <path d="M860,184 L750,184 L750,246" class="line"/>
+  <rect x="662" y="248" width="176" height="128" rx="4" class="box"/>
+  <text x="750" y="270" text-anchor="middle">今までどおり</text>
+  <text x="674" y="294" class="code">printf("&gt; ")</text>
+  <text x="674" y="314" class="code">scanf("%d", &amp;number)</text>
+  <text x="674" y="336" font-size="12">範囲内 → return</text>
+  <text x="674" y="356" font-size="12">範囲外・文字 → 聞き直す</text>
+
+  <!-- コントローラー側 -->
+  <text x="1068" y="176" class="lbl">CONTROLLER</text>
+  <path d="M1060,184 L1060,246" class="line"/>
+
+  <rect x="920" y="248" width="280" height="50" rx="4" class="new"/>
+  <text x="1060" y="268" text-anchor="middle" class="code">number = min</text>
+  <text x="1060" y="288" text-anchor="middle" font-size="12">「十字キーで選ぶ / A で決定」と案内</text>
+  <path d="M1060,298 L1060,320" class="line"/>
+
+  <rect x="920" y="322" width="280" height="40" rx="4" class="new"/>
+  <text x="1060" y="347" text-anchor="middle" class="code">"\r&gt; [ number ]" を上書き表示</text>
+  <path d="M1060,362 L1060,388" class="line"/>
+
+  <rect x="920" y="390" width="280" height="40" rx="4" class="new"/>
+  <text x="1060" y="415" text-anchor="middle" class="code">Sleep(16) → XInputGetState(0)</text>
+  <path d="M1060,430 L1060,452" class="line"/>
+
+  <polygon points="1060,454 1150,486 1060,518 970,486" class="dia"/>
+  <text x="1060" y="491" text-anchor="middle">つながっている?</text>
+  <text x="962" y="478" text-anchor="end" class="lbl">いいえ</text>
+  <path d="M970,486 L862,486" class="line"/>
+  <rect x="690" y="462" width="170" height="48" rx="4" class="new"/>
+  <text x="775" y="482" text-anchor="middle" font-size="12">「コントローラーが外れました」</text>
+  <text x="775" y="500" text-anchor="middle" font-size="12">再接続を待つ</text>
+  <path d="M775,462 L775,400 L918,400" class="line"/>
+
+  <text x="1068" y="534" class="lbl">はい</text>
+  <path d="M1060,518 L1060,546" class="line"/>
+
+  <rect x="920" y="548" width="280" height="50" rx="4" class="new"/>
+  <text x="1060" y="568" text-anchor="middle" font-size="12">押した瞬間だけ拾う(押しっぱなし対策)</text>
+  <text x="1060" y="588" text-anchor="middle" class="code">pressed = now &amp; ~prev</text>
+  <path d="M1060,598 L1060,620" class="line"/>
+
+  <polygon points="1060,622 1150,654 1060,686 970,654" class="dia"/>
+  <text x="1060" y="659" text-anchor="middle" class="code">pressed は?</text>
+
+  <!-- A ボタン -->
+  <text x="962" y="646" text-anchor="end" class="lbl">A</text>
+  <path d="M970,654 L862,654" class="line"/>
+  <rect x="700" y="634" width="160" height="40" rx="20" class="term"/>
+  <text x="780" y="659" text-anchor="middle" class="code">return number</text>
+
+  <!-- なし -->
+  <text x="1158" y="646" class="lbl">なし</text>
+  <path d="M1150,654 L1218,654 L1218,420 L1202,420" class="line"/>
+
+  <!-- 十字キー -->
+  <text x="1068" y="702" class="lbl">十字キー</text>
+  <path d="M1060,686 L1060,716" class="line"/>
+  <rect x="920" y="718" width="280" height="56" rx="4" class="new"/>
+  <text x="932" y="740" font-size="12">↑ / → : number + 1(max の次は min)</text>
+  <text x="932" y="762" font-size="12">↓ / ← : number − 1(min の前は max)</text>
+  <path d="M1200,746 L1248,746 L1248,334 L1202,334" class="line"/>
+  <text x="1240" y="796" text-anchor="end" class="small">数字が変わったので表示し直す</text>
+
+  <!-- 変更点メモ -->
+  <rect x="664" y="830" width="592" height="206" rx="6" fill="#ffffff" stroke="#999"/>
+  <text x="678" y="854" class="h2">変更する点(予定)</text>
+  <text x="678" y="880" font-size="12">・rpg.h: Phase の先頭に PHASE_INPUT_SELECT を追加</text>
+  <text x="678" y="900" font-size="12">　　　　 enum InputMode { INPUT_KEYBOARD, INPUT_CONTROLLER } を追加</text>
+  <text x="678" y="920" font-size="12">・view.c: static InputMode input_mode(初期値 INPUT_KEYBOARD)</text>
+  <text x="678" y="940" font-size="12">　　　　 view_set_input_mode / view_controller_connected と表示関数を追加</text>
+  <text x="678" y="960" font-size="12">・phase.c: PHASE_INPUT_SELECT の case を追加し、最初の場面にする</text>
+  <text x="678" y="980" font-size="12">・battle.c / job.c / main.c: 変更なし</text>
+  <text x="678" y="1004" font-size="12">・ビルド: XInput のライブラリを足す</text>
+  <text x="690" y="1024" class="code">gcc -Wall main.c phase.c battle.c job.c view.c -o rpg -lxinput9_1_0</text>
+</svg>
