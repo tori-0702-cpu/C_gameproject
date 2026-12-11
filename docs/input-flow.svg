@@ -70,12 +70,12 @@
 
   <!-- モード決定 -->
   <rect x="20" y="416" width="160" height="62" rx="4" class="new"/>
-  <text x="100" y="436" text-anchor="middle" class="code">INPUT_KEYBOARD</text>
+  <text x="100" y="436" text-anchor="middle" class="code">INPUT_MODE_KEYBOARD</text>
   <text x="100" y="456" text-anchor="middle" font-size="12">「キーボードで</text>
   <text x="100" y="472" text-anchor="middle" font-size="12">操作します」</text>
 
   <rect x="200" y="436" width="200" height="62" rx="4" class="new"/>
-  <text x="300" y="456" text-anchor="middle" class="code">INPUT_CONTROLLER</text>
+  <text x="300" y="456" text-anchor="middle" class="code">INPUT_MODE_CONTROLLER</text>
   <text x="300" y="476" text-anchor="middle" font-size="12">「コントローラー入力に</text>
   <text x="300" y="492" text-anchor="middle" font-size="12">切り替えました」</text>
   <text x="410" y="470" class="small">view_set_input_mode() で</text>
@@ -203,8 +203,8 @@
   <rect x="664" y="830" width="592" height="206" rx="6" fill="#ffffff" stroke="#999"/>
   <text x="678" y="854" class="h2">変更する点(予定)</text>
   <text x="678" y="880" font-size="12">・rpg.h: Phase の先頭に PHASE_INPUT_SELECT を追加</text>
-  <text x="678" y="900" font-size="12">　　　　 enum InputMode { INPUT_KEYBOARD, INPUT_CONTROLLER } を追加</text>
-  <text x="678" y="920" font-size="12">・view.c: static InputMode input_mode(初期値 INPUT_KEYBOARD)</text>
+  <text x="678" y="900" font-size="12">　　　　 enum InputMode { INPUT_MODE_KEYBOARD, INPUT_MODE_CONTROLLER } を追加</text>
+  <text x="678" y="920" font-size="12">・view.c: static InputMode input_mode(初期値 INPUT_MODE_KEYBOARD)</text>
   <text x="678" y="940" font-size="12">　　　　 view_set_input_mode / view_controller_connected と表示関数を追加</text>
   <text x="678" y="960" font-size="12">・phase.c: PHASE_INPUT_SELECT の case を追加し、最初の場面にする</text>
   <text x="678" y="980" font-size="12">・battle.c / job.c / main.c: 変更なし</text>
