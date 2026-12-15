@@ -5,6 +5,7 @@
  * ・状態遷移: 「今どの場面か」を変数 phase に入れておき、
  *   while と switch で「今の場面の処理をして、次の場面を phase に入れる」を
  *   くり返す書き方です。仕様書の「フェーズの移り変わり」の図と1対1で対応します。
+ *     操作方法確認(起動時だけ)→
  *     タイトル → 職業選び → 戦闘 → 結果 →(勝って次の敵がいれば)戦闘 …
  *                                        →(全勝・負け・逃げた)エンディング
  * ・どの場面へ進むかを決めるのは、このファイルだけです。
@@ -27,7 +28,7 @@ static Character select_job(void)
     for (i = 0; i < JOB_COUNT; i++) {
         view_show_job_option(i + 1, job_create_hero((JobId)i));
     }
-    number = view_ask_number(1, JOB_COUNT);
+    number = input_ask_number(1, JOB_COUNT);
     return job_create_hero((JobId)(number - 1));   /* 画面は1から、enum は0から */
 }
 
@@ -55,7 +56,7 @@ static Character rest_between(Character hero)
  */
 void phase_run(void)
 {
-    Phase        phase = PHASE_TITLE;  /* 今の場面 */
+    Phase        phase = PHASE_INPUT_SELECT;  /* 今の場面 */
     Character    hero;                 /* 勇者 */
     Character    enemy;                /* 今戦っている敵 */
     BattleResult result;               /* 直前の戦闘の結果 */
@@ -63,6 +64,23 @@ void phase_run(void)
 
     while (phase != PHASE_QUIT) {
         switch (phase) {
+        case PHASE_INPUT_SELECT:
+            /* ここはまだキーボードで答えてもらう */
+            view_show_input_select();
+            if (input_ask_number(1, 2) == 1) {
+                input_set_mode(INPUT_MODE_KEYBOARD);
+                view_show_input_mode(INPUT_MODE_KEYBOARD);
+                phase = PHASE_TITLE;
+            } else if (input_controller_connected()) {
+                input_set_mode(INPUT_MODE_CONTROLLER);
+                view_show_input_mode(INPUT_MODE_CONTROLLER);
+                input_setup_confirm_button();
+                phase = PHASE_TITLE;
+            } else {
+                view_show_controller_not_found();   /* phase はそのまま: 選び直してもらう */
+            }
+            break;
+
         case PHASE_TITLE:
             view_show_title();
             phase = PHASE_JOB_SELECT;
@@ -96,7 +114,7 @@ void phase_run(void)
         case PHASE_ENDING:
             view_show_ending(result.outcome);
             view_show_retry_menu();
-            if (view_ask_number(1, 2) == 1) {
+            if (input_ask_number(1, 2) == 1) {
                 phase = PHASE_TITLE;
             } else {
                 phase = PHASE_QUIT;

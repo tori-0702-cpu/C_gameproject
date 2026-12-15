@@ -1,72 +1,49 @@
 /*
- * view.c  ―― 画面への表示とキーボードからの入力(担当: A)
+ * view.c  ―― 画面への表示(担当: A)
  *
  * 【このファイルを読む前に知っておくこと】
- * ・printf と scanf を使ってよいのは、このファイルだけです。
+ * ・ゲーム画面の表示(printf)は、このファイルにまとめます。
  *   他のファイルは「何を表示したいか」を引数で渡し、表示はここに任せます。
  *   こうしておくと、画面の見た目を変えたいときに、このファイルだけ直せば済みます。
+ *   (入力と、入力を待っている間の案内は input.c が受け持ちます)
  * ・このファイルの関数は、受け取った値を表示するだけで、ゲームのデータを変えません。
  *   (引数の構造体はコピーなので、ここで書き換えても呼んだ側には影響しません)
  * ・%s は文字列、%d は整数を表示する書式です。%3d のように数字を入れると、
  *   3けた分の幅をとって右にそろえます。
  */
 #include <stdio.h>
-#include <stdlib.h>
+#include <windows.h>  /* SetConsoleOutputCP */
 #include "rpg.h"
 
-/*
- * skip_rest_of_line: 入力の残り(Enter まで)を読み捨てる
- * 受け取るもの: なし
- * 返すもの:     なし
- * 変えるもの:   キーボード入力の残りを読み捨てる
- *
- * 「abc」のように数字でないものが入力されると、scanf はそれを読まずに残します。
- * 残ったままだと次の scanf も同じ所でつまずき、無限ループになるので、ここで捨てます。
- */
-static void skip_rest_of_line(void)
+/* ソースは UTF-8 で書いてあるが、Windows のコンソールは最初 Shift_JIS(932)のことが多い。
+ * そのままだと日本語が文字化けするので、画面の文字コードを UTF-8(65001)に合わせる */
+void view_init(void)
 {
-    int c = getchar();
-    while (c != '\n' && c != EOF) {
-        c = getchar();
+    SetConsoleOutputCP(CP_UTF8);
+}
+
+void view_show_input_select(void)
+{
+    printf("操作方法を選んでください(キーボードで番号を入力)\n");
+    printf("  1: キーボード\n");
+    printf("  2: コントローラー\n");
+}
+
+void view_show_input_mode(InputMode mode)
+{
+    switch (mode) {
+    case INPUT_MODE_KEYBOARD:
+        printf("キーボードで操作します。\n");
+        break;
+    case INPUT_MODE_CONTROLLER:
+        printf("コントローラー入力に切り替えました。ここからはコントローラーで操作します。\n");
+        break;
     }
 }
 
-/*
- * view_ask_number: min〜max の番号を入力してもらう
- * 受け取るもの: min 受け付ける最小の番号 / max 受け付ける最大の番号
- * 返すもの:     入力された番号(必ず min〜max の範囲)
- * 変えるもの:   キーボードから読む。入力が終わっていたらゲームを終了する
- */
-int view_ask_number(int min, int max)
+void view_show_controller_not_found(void)
 {
-    int number;
-    int read_count;
-
-    while (true) {
-        printf("> ");
-        /*
-         * scanf の & について: scanf は「number という箱の場所」を受け取って、
-         * そこに読んだ値を書き込みます。& は「場所を渡す」という意味の記号です。
-         * (これがポインタの入り口です。このゲームで使うのはここだけです)
-         *
-         * scanf の戻り値は「うまく読めた個数」です。
-         *   1   … 数字が読めた
-         *   0   … 数字ではないものが入力された
-         *   EOF … 入力そのものが終わった(ファイルを流し込んだときなど)
-         */
-        read_count = scanf("%d", &number);
-
-        if (read_count == EOF) {
-            printf("\n入力が終わったので、ゲームを終了します。\n");
-            exit(0);
-        }
-        skip_rest_of_line();
-
-        if (read_count == 1 && number >= min && number <= max) {
-            return number;
-        }
-        printf("%d 〜 %d の番号を入力してください。\n", min, max);
-    }
+    printf("コントローラーが見つかりません。つないでから、もう一度選んでください。\n");
 }
 
 void view_show_title(void)

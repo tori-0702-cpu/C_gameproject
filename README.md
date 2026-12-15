@@ -7,12 +7,13 @@ C言語の課題(プログラミング演習I 第7回「簡単RPGバトル(CUI�
 
 ```sh
 cd rpg
-gcc -Wall main.c phase.c battle.c job.c view.c -o rpg
+gcc -Wall main.c phase.c battle.c job.c view.c input.c -o rpg -lxinput9_1_0
 ./rpg
 ```
 
 ## ルール
 
+- 起動時に操作方法(1:キーボード / 2:コントローラー)をキーボードで選ぶ。コントローラーを選ぶと、最初に押したボタンが決定ボタンになる(十字キー・LT・RT は除く)。そのあとは十字キーで番号を選び、決定ボタンで決定する
 - 職業を 戦士 / 魔法使い / 僧侶 から選ぶ
 - 毎ターン 1:攻撃 2:回復 3:防御 4:スキル から選ぶ。勇者 → 敵 の順に交互に行動する
 - ダメージ = 攻撃力 − 防御力 + 乱数(−2〜+2)。0未満なら0
@@ -22,13 +23,14 @@ gcc -Wall main.c phase.c battle.c job.c view.c -o rpg
 
 ## ファイルと担当
 
-呼ぶ向きは main → phase(C) → battle(A) → job(B) の一方通行です。表示と入力は view.c だけが行います。
+呼ぶ向きは main → phase(C) → battle(A) → job(B) の一方通行です。表示は view.c、入力は input.c だけが行います。
 
 | ファイル | 担当 | 中身 |
 | --- | --- | --- |
 | `rpg/rpg.h` | 全員 | 構造体・enum・各ファイルの窓口の関数(変えるときは3人で相談) |
 | `rpg/main.c` | A | 乱数の初期化と phase_run() の呼び出し |
-| `rpg/view.c` | A | 画面への表示とキーボードからの入力(printf / scanf はここだけ) |
+| `rpg/view.c` | A | 画面への表示(ゲーム画面の printf はここ) |
+| `rpg/input.c` | A | キーボード・コントローラー(XInput)からの入力と、入力中の案内表示(scanf / XInput はここだけ) |
 | `rpg/battle.c` | A | 戦闘1回分: ターン進行、ダメージ計算、勝敗判定 |
 | `rpg/job.c` | B | 職業・スキル・敵のデータ表(数値の調整はここだけ) |
 | `rpg/phase.c` | C | タイトル → 職業選び → 戦闘 → 結果 → エンディング の移り変わり |
